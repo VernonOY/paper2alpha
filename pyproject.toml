@@ -66,3 +66,15 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "-ra -q --cov=src/paper2alpha --cov-report=term-missing --cov-branch"
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/paper2alpha"]
+omit = ["src/paper2alpha/vendored/*"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]
