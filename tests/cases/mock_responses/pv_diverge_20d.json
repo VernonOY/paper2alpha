@@ -1,0 +1,23 @@
+{
+  "source": "合成样本 2024 《量价背离因子深度研究》",
+  "factors": [
+    {
+      "name": "pv_diverge_20d",
+      "chinese_name": "20日量价背离",
+      "definition": "过去20个交易日成交量变化率与价格变化率的相关系数取负",
+      "formula": "-corr(pct_change(volume, 20), pct_change(close, 20))",
+      "data_fields": ["volume", "close"],
+      "params": {"lookback": 20},
+      "universe": "全A",
+      "reported_metrics": {
+        "ic_mean": 0.045,
+        "icir": 0.52,
+        "backtest_period": "2015-01~2024-06",
+        "rebalance_freq": "monthly"
+      }
+    }
+  ],
+  "methodology": "Fama-MacBeth 截面回归",
+  "data_source": "Wind",
+  "limitations": ["未考虑交易成本", "样本期含2015年股灾"]
+}
