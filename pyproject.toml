@@ -59,6 +59,10 @@ python_version = "3.11"
 strict = true
 exclude = ["src/paper2alpha/vendored/"]
 
+[[tool.mypy.overrides]]
+module = ["fitz"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 addopts = "-ra -q --cov=src/paper2alpha --cov-report=term-missing --cov-branch"
 testpaths = ["tests"]
