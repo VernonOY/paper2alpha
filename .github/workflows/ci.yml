@@ -17,8 +17,10 @@ jobs:
       - uses: astral-sh/setup-uv@v3
         with:
           enable-cache: true
+      - name: Install Python ${{ matrix.python }}
+        run: uv python install ${{ matrix.python }}
       - name: Sync deps
-        run: uv sync --all-extras --dev
+        run: uv sync --python ${{ matrix.python }} --dev
       - name: Ruff
         run: uv run ruff check . && uv run ruff format --check .
       - name: Mypy
