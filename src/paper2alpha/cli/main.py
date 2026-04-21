@@ -54,7 +54,10 @@ def run(
             match="contains",
         )
     else:
-        cfg = load_config(path=config_path, env=os.environ)
+        try:
+            cfg = load_config(path=config_path, env=os.environ)
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
         llm = OpenAIClient(api_key=cfg.api_key, model=cfg.model)
     result = run_pipeline(pdf=pdf, out_dir=out_dir, llm=llm)
     console.print(f"[green]✓[/] extracted {len(result.card.factors)} factor(s)")
