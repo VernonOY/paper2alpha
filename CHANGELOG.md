@@ -17,4 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `--llm-mock` flags.
 - Vendored `qtype` static analyzer for generated-code guardrails; vendored
   `context_distiller` reserved for v0.2 retrieval augmentation.
-- 38 unit tests + 1 end-to-end subprocess test; ≥ 80% coverage gate in CI.
+- Unit + end-to-end subprocess tests; ≥ 80% coverage gate in CI.
+- Jinja2 codegen escapes LLM-controlled strings so generated code parses
+  cleanly even with hostile input.
+- Clean CLI error (no traceback) when the LLM provider API key env var
+  is missing.
